@@ -20,6 +20,9 @@
       --gold-hi: #f0d79e;
       --gold-lo: #8d6d32;
       --wa: #25d366;
+      --tabby: #3bffc4;
+      --tabby-ink: #071914;
+      --danger: #e26d5a;
       --header-bg: rgba(7, 7, 8, 0.88);
       --footer-bg: #050506;
       --strip-bg: linear-gradient(90deg, #120f0a, #241d12, #120f0a);
@@ -40,6 +43,8 @@
       --gold: #b88b3a;
       --gold-hi: #8d6722;
       --gold-lo: #6c4d16;
+      --tabby: #0f765a;
+      --tabby-ink: #ffffff;
       --header-bg: rgba(246, 244, 239, 0.92);
       --footer-bg: #eae5da;
       --strip-bg: linear-gradient(90deg, #efe8d8, #fbf7ee, #efe8d8);
@@ -92,6 +97,26 @@
     }
 
     .gold-chip span.val { color: var(--text); font-weight: 700; }
+
+    /* Live pulse indicator */
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #44b87d;
+      display: inline-block;
+      margin-inline-end: 6px;
+      box-shadow: 0 0 8px #44b87d;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    .live-dot.syncing { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+    .live-dot.fallback { background: #a6a298; box-shadow: none; animation: none; }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
 
     /* Header */
     header {
@@ -147,7 +172,7 @@
       position: absolute;
       top: 100%;
       left: 0;
-      min-width: 460px;
+      min-width: 480px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -270,19 +295,111 @@
     .prod-card:hover { transform: translateY(-4px); border-color: var(--border); }
     .prod-img { height: 210px; background: radial-gradient(circle at center, rgba(212, 175, 106, 0.14), var(--surface-2) 75%); display: flex; align-items: center; justify-content: center; padding: 16px; position: relative; }
     .prod-img img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+    .prod-badge {
+      position: absolute;
+      top: 10px;
+      inset-inline-start: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: #070708;
+    }
+    .prod-badge.stock { background: var(--danger); color: #ffffff; }
     .prod-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
     .prod-meta { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
     .prod-title { font-size: 0.96rem; font-weight: 600; margin-bottom: 8px; }
-    .prod-price { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+    .prod-price { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .tabby-line {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tabby-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--tabby);
+      color: var(--tabby-ink);
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
     .prod-actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-    .prod-actions .btn-bag { flex: 1; padding: 9px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; border: none; background: var(--gold); color: #070708; }
-    .prod-actions .btn-inq { padding: 9px 12px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; border: 1px solid rgba(37, 211, 102, 0.55); background: rgba(37, 211, 102, 0.12); color: var(--wa); }
+    .prod-actions .btn-bag { flex: 1; padding: 9px 12px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border: none; background: var(--gold); color: #070708; }
+    .prod-actions .btn-tabby { padding: 9px 11px; border-radius: 7px; font-size: 0.74rem; font-weight: 800; border: none; background: var(--tabby); color: var(--tabby-ink); }
+    .prod-actions .btn-inq { padding: 9px 11px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; border: 1px solid rgba(37, 211, 102, 0.55); background: rgba(37, 211, 102, 0.12); color: var(--wa); }
 
     /* Hidden Admin Studio (Ctrl+Shift+A or window.openKvAdmin()) */
     .admin-studio { display: none; background: var(--admin-bg); border: 1px solid var(--gold); border-radius: var(--radius); padding: 28px; margin-bottom: 36px; box-shadow: var(--shadow-lux); }
     .admin-studio.open { display: block; }
     .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0; }
     .admin-grid input, .admin-grid select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; outline: none; }
+
+    /* Safety CAPTCHA Box */
+    .captcha-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .captcha-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .captcha-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .captcha-code {
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px dashed var(--gold);
+      color: var(--gold-hi);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .captcha-row input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .captcha-row input:focus { border-color: var(--gold); }
+    .btn-tabby-full {
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--tabby);
+      color: var(--tabby-ink);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
     /* Side Direct Inquiry WhatsApp Dock (Logo Only) */
     .wa-side-dock { position: fixed; top: 50%; right: 16px; transform: translateY(-50%); z-index: 160; transition: right 0.25s ease, left 0.25s ease; }
@@ -336,9 +453,12 @@
 </head>
 <body>
 
-  <!-- Dubai Gold Rate Ticker -->
+  <!-- Dubai Gold Rate Ticker (Auto-Syncs with dubaicityofgold.com) -->
   <div class="gold-strip">
-    <span id="i18nTickerLabel" style="color:var(--muted); letter-spacing:0.12em; text-transform:uppercase;">Dubai Gold Rate (22 Dec 2026)</span>
+    <span style="color:var(--muted); letter-spacing:0.12em; text-transform:uppercase; display:inline-flex; align-items:center;">
+      <span class="live-dot syncing" id="liveDot"></span>
+      <span id="i18nTickerLabel">Dubai Gold Rate • Auto-Sync</span>
+    </span>
     <div class="gold-chip">22K <span class="val" id="ticker22k">401.25</span> AED/g</div>
     <div class="gold-chip">21K <span class="val" id="ticker21k">384.75</span> AED/g</div>
     <div class="gold-chip">18K <span class="val" id="ticker18k">329.75</span> AED/g</div>
@@ -379,6 +499,11 @@
                 <button type="button" class="dd-item" data-filter="Earrings" onclick="selectFilter('Earrings')"></button>
                 <button type="button" class="dd-item" data-filter="Necklace" onclick="selectFilter('Necklace')"></button>
                 <button type="button" class="dd-item" data-filter="Bracelet" onclick="selectFilter('Bracelet')"></button>
+              </div>
+              <div class="dd-col-title" style="margin-top:12px;" data-i18n="ddOffers">Offers</div>
+              <div class="dd-list">
+                <button type="button" class="dd-item" data-filter="Limited Deals" onclick="selectFilter('Limited Deals')"></button>
+                <button type="button" class="dd-item" data-filter="Limited Stock" onclick="selectFilter('Limited Stock')"></button>
               </div>
               <div class="dd-col-title" style="margin-top:12px;" data-i18n="ddMetals">Metals</div>
               <div class="dd-metals">
@@ -440,9 +565,10 @@
   <section id="gold-rates" style="padding-top:10px;">
     <div class="sec-head">
       <div>
-        <span class="kicker" data-i18n="ratesKicker">Live Desk</span>
+        <span class="kicker" data-i18n="ratesKicker">Live Desk • Auto-Sync</span>
         <h2 data-i18n="ratesTitle">Dubai Gold Rates (AED / Gram)</h2>
       </div>
+      <button class="btn-pill" id="syncRatesBtn" type="button" onclick="syncDubaiGoldRates(true)" data-i18n="syncBtn">Sync Now</button>
     </div>
     <div class="rate-panel">
       <div class="karat-grid">
@@ -463,6 +589,7 @@
         <label for="calcGrams" data-i18n="calcGramsLabel">Weight (grams)</label>
         <input type="number" id="calcGrams" value="10" min="0.1" step="0.1" oninput="updateCalc()" />
         <div style="margin-top:4px; font-size:1.1rem; font-weight:700;" id="calcOutput">4,012.50 AED</div>
+        <small id="rateSyncMeta" style="color:var(--muted); font-size:0.74rem;"></small>
       </div>
     </div>
   </section>
@@ -509,8 +636,14 @@
           <option value="Diamond">Diamond</option>
           <option value="Steel">Steel / Watch</option>
         </select>
+        <select id="pTag">
+          <option value="">Regular Listing</option>
+          <option value="Limited Deals">Limited Deals</option>
+          <option value="Limited Stock">Limited Stock</option>
+        </select>
         <input type="number" id="pPrice" placeholder="Price (AED)" min="1" step="0.01" required />
         <input type="text" id="pDriveUrl" placeholder="Google Drive Share Link (optional)" />
+        <input type="url" id="pTabbyUrl" placeholder="Tabby Checkout Link (optional)" />
         <button type="submit" class="btn-gold">Publish Listing</button>
       </form>
 
@@ -571,7 +704,7 @@
     </div>
   </footer>
 
-  <!-- Cart Drawer (Guest / No Account Required) -->
+  <!-- Cart Drawer (Guest / No Account Required + Tabby + Safety CAPTCHA) -->
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="cartDrawer">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -581,11 +714,29 @@
     <small id="guestNote" style="color:var(--muted); margin-top:6px;">No account needed — all items combine into one direct WhatsApp inquiry.</small>
     <div class="drawer-list" id="cartList"></div>
     <div style="border-top:1px solid var(--border-subtle); padding-top:14px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:700;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-weight:700;">
         <span data-i18n="totalLabel">Total (incl. multi-item 20 AED offer)</span>
         <span id="cartTotal">0.00 AED</span>
       </div>
+      <div class="tabby-line" style="margin-bottom:12px;">
+        <span class="tabby-pill">tabby</span>
+        <span id="cartTabbySplit">4 interest-free payments of 0.00 AED</span>
+      </div>
+
+      <!-- Safety CAPTCHA -->
+      <div class="captcha-box">
+        <div class="captcha-head">
+          <span data-i18n="captchaLabel">Security Check (CAPTCHA)</span>
+          <button type="button" class="btn-pill" style="padding:3px 9px; font-size:0.7rem;" onclick="refreshCaptcha()" data-i18n="captchaRefresh">New</button>
+        </div>
+        <div class="captcha-row">
+          <span class="captcha-code" id="captchaPrompt">3 + 4 = ?</span>
+          <input type="text" id="captchaInput" inputmode="numeric" placeholder="Answer" />
+        </div>
+      </div>
+
       <button class="btn-gold" style="width:100%;" onclick="orderWhatsApp()" data-i18n="checkoutBtn">Send All Inquiry via WhatsApp</button>
+      <button class="btn-tabby-full" type="button" onclick="checkoutTabbyCart()" data-i18n="tabbyCartBtn">Buy Now with Tabby (4x Interest-Free)</button>
     </div>
   </aside>
 
@@ -610,6 +761,14 @@
     const DIRECT_INQUIRY_WA = "971552944882";
     const SEIKO_LOOP_VIDEO = "https://kvogues.shop/cdn/shop/videos/c/vp/ecbb96885297434a8aeaf4e13d5c9670/ecbb96885297434a8aeaf4e13d5c9670.HD-1080p-4.8Mbps-79737220.mp4?v=0#";
     const FITRON_LOOP_VIDEO = "https://kvogues.shop/cdn/shop/videos/c/vp/1ce7e9ac600448f3bee3647ef5f4d0b4/1ce7e9ac600448f3bee3647ef5f4d0b4.HD-1080p-7.2Mbps-79736323.mp4?v=0";
+
+    // Optional: paste your live Tabby merchant checkout URL (if left blank, Tabby orders go via WhatsApp direct inquiry)
+    const TABBY_MERCHANT_URL = "";
+
+    // Optional: paste your own n8n Cloud Webhook URL or Netlify Function URL returning { k22, k21, k18, k14 }
+    const LIVE_GOLD_FEED_URL = "";
+    const DUBAI_GOLD_SOURCE = "https://dubaicityofgold.com/dubai-gold-rate-today/";
+    const SYNC_INTERVAL_MS = 15 * 60 * 1000;
 
     const BRAND_VIDEOS = { Seiko: SEIKO_LOOP_VIDEO, Fitron: FITRON_LOOP_VIDEO };
 
@@ -639,10 +798,13 @@
     const I18N = {
       en: {
         langBtn: "العربية",
-        tickerLabel: "Dubai Gold Rate (22 Dec 2026)",
+        tickerLabel: "Dubai Gold Rate • Auto-Sync",
+        tickerLive: "Dubai Gold Rate • Live",
+        tickerFallback: "Dubai Gold Rate • Cached",
         shopAll: "Shop All",
         ddWatchBrands: "Watch Brands",
         ddJewellery: "Jewellery",
+        ddOffers: "Deals & Stock",
         ddMetals: "Metals",
         navJewellery: "Jewellery",
         navRates: "Gold Rates",
@@ -656,8 +818,12 @@
         brandsTitle: "Luxury Brand Banners",
         showAllBrands: "Show All Brands",
         viewBrand: "View Brand",
-        ratesKicker: "Live Desk",
+        ratesKicker: "Live Desk • Auto-Sync",
         ratesTitle: "Dubai Gold Rates (AED / Gram)",
+        syncBtn: "Sync Now",
+        syncing: "Syncing Dubai City of Gold...",
+        syncedPrefix: "Last synced:",
+        syncFallback: "Using cached rate (retry available).",
         calcTitle: "Quick Jewellery Weight Estimate",
         calcKaratLabel: "Karat",
         calcGramsLabel: "Weight (grams)",
@@ -667,18 +833,39 @@
         closeBtn: "Close",
         totalLabel: "Total (incl. multi-item 20 AED offer)",
         checkoutBtn: "Send All Inquiry via WhatsApp",
+        tabbyCartBtn: "Buy Now with Tabby (4x Interest-Free)",
+        tabbySplit: (amt) => `4 interest-free payments of ${amt} AED`,
+        tabbyBtn: "Tabby",
         directBtn: "Direct Inquiry",
+        captchaLabel: "Security Check (CAPTCHA)",
+        captchaRefresh: "New",
+        captchaPlaceholder: "Answer",
+        captchaInvalid: "Please solve the security CAPTCHA first.",
         footerNote: "© 2026 KVOGUES. Cash on Delivery & Free UAE Shipping.",
-        labels: { All: "Shop All", Watches: "Watches", Earrings: "Earrings", Necklace: "Necklace", Bracelet: "Bracelet", Gold: "Gold", Silver: "Silver", Diamond: "Diamond" },
+        labels: {
+          All: "Shop All",
+          Watches: "Watches",
+          Earrings: "Earrings",
+          Necklace: "Necklace",
+          Bracelet: "Bracelet",
+          Gold: "Gold",
+          Silver: "Silver",
+          Diamond: "Diamond",
+          "Limited Deals": "Limited Deals",
+          "Limited Stock": "Limited Stock"
+        },
         metals: { Gold: "Gold", Silver: "Silver", Diamond: "Diamond", Steel: "Steel / Watch" },
         types: { Watches: "Watches", Earrings: "Earrings", Necklace: "Necklace", Bracelet: "Bracelet" }
       },
       ar: {
         langBtn: "English",
-        tickerLabel: "أسعار الذهب في دبي (22 ديسمبر 2026)",
+        tickerLabel: "سعر الذهب في دبي • مزامنة تلقائية",
+        tickerLive: "سعر الذهب في دبي • مباشر",
+        tickerFallback: "سعر الذهب في دبي • محفوظ",
         shopAll: "تسوق الكل",
         ddWatchBrands: "ماركات الساعات",
         ddJewellery: "المجوهرات",
+        ddOffers: "العروض والمخزون",
         ddMetals: "المعادن",
         navJewellery: "المجوهرات",
         navRates: "أسعار الذهب",
@@ -692,8 +879,12 @@
         brandsTitle: "بنرات العلامات الفاخرة",
         showAllBrands: "عرض كل الماركات",
         viewBrand: "عرض الماركة",
-        ratesKicker: "تحديث مباشر",
+        ratesKicker: "تحديث مباشر • مزامنة تلقائية",
         ratesTitle: "أسعار الذهب في دبي (درهم / غرام)",
+        syncBtn: "تحديث الآن",
+        syncing: "جاري المزامنة مع مدينة دبي للذهب...",
+        syncedPrefix: "آخر تحديث:",
+        syncFallback: "يتم عرض السعر المحفوظ (يمكن إعادة المحاولة).",
         calcTitle: "تقدير سريع لوزن المجوهرات",
         calcKaratLabel: "العيار",
         calcGramsLabel: "الوزن (غرام)",
@@ -703,9 +894,27 @@
         closeBtn: "إغلاق",
         totalLabel: "الإجمالي (شامل خصم 20 درهم للقطعة الإضافية)",
         checkoutBtn: "إرسال كل الاستفسار عبر واتساب",
+        tabbyCartBtn: "اشترِ الآن مع تابي (4 دفعات بدون فوائد)",
+        tabbySplit: (amt) => `4 دفعات بدون فوائد بقيمة ${amt} درهم`,
+        tabbyBtn: "تابي",
         directBtn: "استفسار مباشر",
+        captchaLabel: "تحقق الأمان (CAPTCHA)",
+        captchaRefresh: "جديد",
+        captchaPlaceholder: "الإجابة",
+        captchaInvalid: "يرجى حل تحقق الأمان أولاً.",
         footerNote: "© 2026 KVOGUES. الدفع عند الاستلام وشحن مجاني داخل الإمارات.",
-        labels: { All: "تسوق الكل", Watches: "ساعات", Earrings: "أقراط", Necklace: "عقود", Bracelet: "أساور", Gold: "ذهب", Silver: "فضة", Diamond: "ألماس" },
+        labels: {
+          All: "تسوق الكل",
+          Watches: "ساعات",
+          Earrings: "أقراط",
+          Necklace: "عقود",
+          Bracelet: "أساور",
+          Gold: "ذهب",
+          Silver: "فضة",
+          Diamond: "ألماس",
+          "Limited Deals": "عروض محدودة",
+          "Limited Stock": "مخزون محدود"
+        },
         metals: { Gold: "ذهب", Silver: "فضة", Diamond: "ألماس", Steel: "ستانلس / ساعة" },
         types: { Watches: "ساعات", Earrings: "أقراط", Necklace: "عقود", Bracelet: "أساور" }
       }
@@ -714,11 +923,32 @@
     let lang = localStorage.getItem("kv_lang") || "en";
     let theme = localStorage.getItem("kv_theme") || "dark";
     let rates = JSON.parse(localStorage.getItem("kv_rates")) || { k22: 401.25, k21: 384.75, k18: 329.75, k14: 257.25 };
+    let lastSyncState = "idle";
+    let lastSyncTime = localStorage.getItem("kv_rates_synced_at") || "";
     let listings = JSON.parse(localStorage.getItem("kv_listings")) || [];
     let cart = JSON.parse(localStorage.getItem("kv_guest_cart")) || [];
     let activeFilter = "All";
     let activeBrand = "All";
     let searchText = "";
+    let captchaExpected = 0;
+
+    function refreshCaptcha() {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 7) + 1;
+      captchaExpected = a + b;
+      document.getElementById("captchaPrompt").textContent = `${a} + ${b} = ?`;
+      document.getElementById("captchaInput").value = "";
+    }
+
+    function verifyCaptcha() {
+      const val = parseInt(document.getElementById("captchaInput").value.trim(), 10);
+      if (val !== captchaExpected) {
+        toast(I18N[lang].captchaInvalid);
+        refreshCaptcha();
+        return false;
+      }
+      return true;
+    }
 
     window.openKvAdmin = function (force = true) {
       document.getElementById("adminStudio").classList.toggle("open", force);
@@ -736,12 +966,113 @@
       return m ? `https://lh3.googleusercontent.com/d/${m[1]}` : url;
     }
 
-    function buildCombinedCartMessage() {
+    function updateSyncStatusUI() {
+      const t = I18N[lang];
+      const dot = document.getElementById("liveDot");
+      const label = document.getElementById("i18nTickerLabel");
+      const meta = document.getElementById("rateSyncMeta");
+
+      dot.classList.remove("syncing", "fallback");
+      if (lastSyncState === "syncing") {
+        dot.classList.add("syncing");
+        label.textContent = t.tickerLabel;
+        meta.textContent = t.syncing;
+      } else if (lastSyncState === "live") {
+        label.textContent = t.tickerLive;
+        meta.textContent = `${t.syncedPrefix} ${lastSyncTime}`;
+      } else {
+        dot.classList.add("fallback");
+        label.textContent = t.tickerFallback;
+        meta.textContent = lastSyncTime ? `${t.syncedPrefix} ${lastSyncTime}` : t.syncFallback;
+      }
+    }
+
+    function parseGoldRatesFromHtml(html) {
+      const text = html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+      const extract = (karat) => {
+        const m = text.match(new RegExp(`\\b${karat}K\\b[^0-9]{0,25}([0-9]{2,4}(?:\\.[0-9]{1,2})?)`, "i"));
+        const val = m ? parseFloat(m[1]) : NaN;
+        return Number.isFinite(val) && val > 50 && val < 2000 ? val : null;
+      };
+      const k22 = extract(22);
+      const k21 = extract(21);
+      const k18 = extract(18);
+      const k14 = extract(14);
+      if (k22 && k21 && k18 && k14) return { k22, k21, k18, k14 };
+      return null;
+    }
+
+    async function syncDubaiGoldRates(manual = false) {
+      lastSyncState = "syncing";
+      updateSyncStatusUI();
+
+      if (LIVE_GOLD_FEED_URL) {
+        try {
+          const res = await fetch(LIVE_GOLD_FEED_URL, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.k22 && data.k21 && data.k18 && data.k14) {
+              rates = {
+                k22: Number(data.k22),
+                k21: Number(data.k21),
+                k18: Number(data.k18),
+                k14: Number(data.k14)
+              };
+              lastSyncTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+              localStorage.setItem("kv_rates", JSON.stringify(rates));
+              localStorage.setItem("kv_rates_synced_at", lastSyncTime);
+              lastSyncState = "live";
+              renderRates();
+              updateSyncStatusUI();
+              if (manual) toast(lang === "ar" ? "تم تحديث أسعار الذهب مباشرة." : "Live gold rates synced.");
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      const proxies = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(DUBAI_GOLD_SOURCE)}`,
+        `https://corsproxy.io/?${encodeURIComponent(DUBAI_GOLD_SOURCE)}`
+      ];
+
+      for (const proxyUrl of proxies) {
+        try {
+          const res = await fetch(proxyUrl, { cache: "no-store" });
+          if (!res.ok) continue;
+          const html = await res.text();
+          const parsed = parseGoldRatesFromHtml(html);
+          if (parsed) {
+            rates = parsed;
+            lastSyncTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            localStorage.setItem("kv_rates", JSON.stringify(rates));
+            localStorage.setItem("kv_rates_synced_at", lastSyncTime);
+            lastSyncState = "live";
+            renderRates();
+            updateSyncStatusUI();
+            if (manual) toast(lang === "ar" ? "تم تحديث أسعار الذهب مباشرة." : "Live gold rates synced.");
+            return;
+          }
+        } catch (_) {}
+      }
+
+      lastSyncState = "fallback";
+      updateSyncStatusUI();
+      if (manual) toast(lang === "ar" ? "تعذر الاتصال حالياً، يتم عرض آخر سعر محفوظ." : "Could not reach live feed; showing cached rates.");
+    }
+
+    function buildCombinedCartMessage(isTabby = false) {
       const count = cart.reduce((s, i) => s + i.qty, 0);
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const multiOff = count >= 2 ? (count - 1) * 20 : 0;
       const total = Math.max(0, subtotal - multiOff);
-      const lines = cart.map((i) => `- ${i.qty}x ${i.title} [${i.brand} / ${i.type} / ${i.metal}] = ${(i.price * i.qty).toFixed(2)} AED`).join("\n");
+      const tabbyPart = (total / 4).toFixed(2);
+      const lines = cart.map((i) => `- ${i.qty}x ${i.title} [${i.brand} / ${i.type} / ${i.metal}${i.tag ? ` / ${i.tag}` : ""}] = ${(i.price * i.qty).toFixed(2)} AED`).join("\n");
+      if (isTabby) {
+        return lang === "ar"
+          ? `مرحباً KVOGUES، طلب شراء عبر تابي (4 دفعات بدون فوائد):\n${lines}\nالإجمالي: ${total.toFixed(2)} AED (دفعة شهرية: ${tabbyPart} AED)`
+          : `Hello KVOGUES, Tabby 4x interest-free purchase request:\n${lines}\nTotal: ${total.toFixed(2)} AED (4x ${tabbyPart} AED)`;
+      }
       return lang === "ar"
         ? `مرحباً KVOGUES، استفسار مجمع (بدون حساب):\n${lines}\nالإجمالي التقديري: ${total.toFixed(2)} AED`
         : `Hello KVOGUES, combined guest inquiry:\n${lines}\nEstimated Total: ${total.toFixed(2)} AED`;
@@ -752,7 +1083,7 @@
       const scope = activeBrand !== "All" ? activeBrand : (t.labels[activeFilter] || activeFilter);
       document.getElementById("activeScopeBadge").textContent = scope;
       const msg = customText || (cart.length
-        ? buildCombinedCartMessage()
+        ? buildCombinedCartMessage(false)
         : (lang === "ar"
           ? `مرحباً KVOGUES، استفسار مباشر بخصوص: ${scope}`
           : `Hello KVOGUES, direct inquiry regarding: ${scope}`));
@@ -781,8 +1112,8 @@
 
       const t = I18N[lang];
       document.getElementById("toggleLangBtn").textContent = t.langBtn;
-      document.getElementById("i18nTickerLabel").textContent = t.tickerLabel;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("captchaInput").placeholder = t.captchaPlaceholder;
       document.getElementById("heroTitle").innerHTML = t.heroTitle;
       document.getElementById("guestNote").textContent = t.guestNote;
 
@@ -791,6 +1122,7 @@
         if (t[key]) el.textContent = t[key];
       });
 
+      updateSyncStatusUI();
       renderDropdownItems();
       renderShowcase();
       renderBrandBanners();
@@ -824,8 +1156,11 @@
         k18: parseFloat(document.getElementById("in18k").value) || rates.k18,
         k14: parseFloat(document.getElementById("in14k").value) || rates.k14
       };
+      lastSyncTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       localStorage.setItem("kv_rates", JSON.stringify(rates));
+      localStorage.setItem("kv_rates_synced_at", lastSyncTime);
       renderRates();
+      updateSyncStatusUI();
       toast(lang === "ar" ? "تم تحديث أسعار الذهب." : "Gold rates updated.");
     }
 
@@ -899,9 +1234,9 @@
       const grid = document.getElementById("productGrid");
       const t = I18N[lang];
       const filtered = listings.filter((item) => {
-        const matchFilter = activeFilter === "All" || item.type === activeFilter || item.metal === activeFilter;
+        const matchFilter = activeFilter === "All" || item.type === activeFilter || item.metal === activeFilter || item.tag === activeFilter;
         const matchBrand = activeBrand === "All" || item.brand === activeBrand;
-        const matchSearch = !searchText || `${item.title} ${item.brand} ${item.type} ${item.metal}`.toLowerCase().includes(searchText);
+        const matchSearch = !searchText || `${item.title} ${item.brand} ${item.type} ${item.metal} ${item.tag || ""}`.toLowerCase().includes(searchText);
         return matchFilter && matchBrand && matchSearch;
       });
 
@@ -916,23 +1251,47 @@
         const img = driveDirectUrl(item.driveUrl);
         const typeLabel = t.types[item.type] || item.type;
         const metalLabel = t.metals[item.metal] || item.metal;
+        const tagLabel = item.tag ? (t.labels[item.tag] || item.tag) : "";
+        const installment = (Number(item.price) / 4).toFixed(2);
         return `
           <div class="prod-card">
             <div class="prod-img">
+              ${tagLabel ? `<span class="prod-badge ${item.tag === "Limited Stock" ? "stock" : ""}">${tagLabel}</span>` : ""}
               ${img ? `<img src="${img}" alt="${item.title}" loading="lazy" />` : `<span style="color:var(--gold); letter-spacing:0.18em; font-size:0.75rem; text-transform:uppercase;">${item.brand} • ${metalLabel}</span>`}
             </div>
             <div class="prod-body">
               <div class="prod-meta">${item.brand} • ${typeLabel} • ${metalLabel}</div>
               <div class="prod-title">${item.title}</div>
               <div class="prod-price">${Number(item.price).toLocaleString("en-US", { minimumFractionDigits: 2 })} AED</div>
+              <div class="tabby-line">
+                <span class="tabby-pill">tabby</span>
+                <span>${t.tabbySplit(installment)}</span>
+              </div>
               <div class="prod-actions">
                 <button type="button" class="btn-bag" onclick="addToCart('${item.id}')">${lang === "ar" ? "أضف للسلة" : "Add to Bag"}</button>
+                <button type="button" class="btn-tabby" onclick="buyWithTabbyProduct('${item.id}')">${t.tabbyBtn}</button>
                 <button type="button" class="btn-inq" onclick="inquireProduct('${item.id}')">${t.directBtn}</button>
               </div>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function buyWithTabbyProduct(id) {
+      const item = listings.find((x) => x.id === id);
+      if (!item) return;
+      const targetUrl = item.tabbyUrl || TABBY_MERCHANT_URL;
+      if (targetUrl) {
+        window.open(targetUrl, "_blank", "noopener");
+        return;
+      }
+      const part = (Number(item.price) / 4).toFixed(2);
+      const msg = lang === "ar"
+        ? `مرحباً KVOGUES، أرغب بالشراء عبر تابي (4 دفعات بدون فوائد): ${item.title} (${item.brand} - ${item.price} AED / 4x ${part} AED)`
+        : `Hello KVOGUES, I would like to buy with Tabby (4x interest-free): ${item.title} (${item.brand} - ${item.price} AED / 4x ${part} AED)`;
+      syncWhatsAppDock(msg);
+      window.open(`https://wa.me/${DIRECT_INQUIRY_WA}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function inquireProduct(id) {
@@ -953,8 +1312,10 @@
         type: document.getElementById("pType").value,
         brand: document.getElementById("pBrand").value,
         metal: document.getElementById("pMetal").value,
+        tag: document.getElementById("pTag").value,
         price: parseFloat(document.getElementById("pPrice").value) || 0,
-        driveUrl: document.getElementById("pDriveUrl").value.trim()
+        driveUrl: document.getElementById("pDriveUrl").value.trim(),
+        tabbyUrl: document.getElementById("pTabbyUrl").value.trim()
       });
       localStorage.setItem("kv_listings", JSON.stringify(listings));
       e.target.reset();
@@ -999,12 +1360,14 @@
     }
 
     function renderCart() {
+      const t = I18N[lang];
       const count = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById("cartCount").textContent = count;
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const multiOff = count >= 2 ? (count - 1) * 20 : 0;
       const total = Math.max(0, subtotal - multiOff);
       document.getElementById("cartTotal").textContent = `${total.toFixed(2)} AED`;
+      document.getElementById("cartTabbySplit").textContent = t.tabbySplit((total / 4).toFixed(2));
       document.getElementById("cartList").innerHTML = cart.length
         ? cart.map((i) => `
           <div class="drawer-row">
@@ -1024,7 +1387,22 @@
 
     function orderWhatsApp() {
       if (!cart.length) return toast(lang === "ar" ? "السلة فارغة." : "Bag is empty.");
-      const msg = buildCombinedCartMessage();
+      if (!verifyCaptcha()) return;
+      const msg = buildCombinedCartMessage(false);
+      syncWhatsAppDock(msg);
+      refreshCaptcha();
+      window.open(`https://wa.me/${DIRECT_INQUIRY_WA}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function checkoutTabbyCart() {
+      if (!cart.length) return toast(lang === "ar" ? "السلة فارغة." : "Bag is empty.");
+      if (!verifyCaptcha()) return;
+      refreshCaptcha();
+      if (TABBY_MERCHANT_URL) {
+        window.open(TABBY_MERCHANT_URL, "_blank", "noopener");
+        return;
+      }
+      const msg = buildCombinedCartMessage(true);
       syncWhatsAppDock(msg);
       window.open(`https://wa.me/${DIRECT_INQUIRY_WA}?text=${encodeURIComponent(msg)}`, "_blank");
     }
@@ -1054,6 +1432,7 @@
     });
 
     document.getElementById("openCartBtn").addEventListener("click", () => {
+      refreshCaptcha();
       document.getElementById("cartDrawer").classList.add("open");
       document.getElementById("overlay").classList.add("open");
     });
@@ -1066,8 +1445,11 @@
     document.getElementById("closeCartBtn").addEventListener("click", closeDrawer);
     document.getElementById("overlay").addEventListener("click", closeDrawer);
 
+    refreshCaptcha();
     renderRates();
     applyThemeAndLang();
+    syncDubaiGoldRates(false);
+    setInterval(() => syncDubaiGoldRates(false), SYNC_INTERVAL_MS);
   </script>
 </body>
 </html>
