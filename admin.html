@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KVOGUES | Admin Listing Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070708;
+      --surface: #111114;
+      --surface-2: #18181d;
+      --border: rgba(212, 175, 106, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --text: #f7f4ed;
+      --muted: #a6a298;
+      --gold: #d4af6a;
+      --gold-hi: #f0d79e;
+      --gold-lo: #8d6d32;
+      --danger: #e26d5a;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 20px 64px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 24px;
+    }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; color: var(--gold-hi); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, input, select, textarea { font-family: inherit; }
+    .btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold), var(--gold-lo));
+      color: #070708; border: none; padding: 11px 20px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-danger {
+      background: transparent; border: 1px solid rgba(226, 109, 90, 0.55); color: var(--danger);
+      padding: 7px 12px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; margin-bottom: 28px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.76rem; color: var(--gold-hi); letter-spacing: 0.08em; text-transform: uppercase; }
+    input, select, textarea {
+      background: var(--bg); border: 1px solid var(--border-subtle); color: var(--text);
+      padding: 10px 12px; border-radius: 8px; outline: none; font-size: 0.88rem;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 92px; resize: vertical; }
+    .images-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .thumbs img { width: 100%; height: 54px; object-fit: cover; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border-subtle); }
+    .meta { font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; }
+    ul { padding-inline-start: 18px; font-size: 0.84rem; color: var(--muted); }
+    .card-btns { display: flex; gap: 8px; margin-top: auto; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--surface-2); border: 1px solid var(--gold); color: var(--gold-hi);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="meta">KVOGUES • Separate Admin File</div>
+        <h1 id="pageTitle">Product Listing Studio</h1>
+      </div>
+      <div class="actions">
+        <button class="btn" id="langBtn" type="button">العربية</button>
+        <button class="btn" id="exportBtn" type="button">Export JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          Import JSON <input type="file" id="importFile" accept="application/json" hidden />
+        </label>
+        <a class="btn" href="index.html">Open Storefront</a>
+      </div>
+    </div>
+
+    <form class="panel" id="productForm">
+      <input type="hidden" id="editId" />
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="category" id="lblCategory">Category</label>
+          <select id="category">
+            <option value="Watches">Watches</option>
+            <option value="Earrings">Earrings</option>
+            <option value="Necklace">Necklace</option>
+            <option value="Bracelet">Bracelet</option>
+            <option value="Limited Deals">Limited Deals</option>
+            <option value="Limited Stock">Limited Stock</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="brand" id="lblBrand">Brand</label>
+          <select id="brand">
+            <option value="Seiko">Seiko</option>
+            <option value="Casio">Casio</option>
+            <option value="Michael Kors">Michael Kors</option>
+            <option value="Fitron">Fitron</option>
+            <option value="Sveston">Sveston</option>
+            <option value="Joefox">Joefox</option>
+            <option value="Cillex">Cillex</option>
+            <option value="Excel">Excel</option>
+            <option value="Fossil">Fossil</option>
+            <option value="Arrow">Arrow</option>
+            <option value="Lexros">Lexros</option>
+            <option value="KVOGUES Fine">KVOGUES Fine</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="metal" id="lblMetal">Metal / Material</label>
+          <select id="metal">
+            <option value="Gold">Gold</option>
+            <option value="Silver">Silver</option>
+            <option value="Diamond">Diamond</option>
+            <option value="Steel">Steel / Watch</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="price" id="lblPrice">Price (AED)</label>
+          <input type="number" id="price" min="0" step="0.01" required placeholder="0.00" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="title" id="lblTitle">Product Title</label>
+          <input type="text" id="title" required placeholder="e.g. Seiko 5 GMT / 22K Gold Necklace" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:14px;">
+        <label id="lblImages">Images (up to 5 — Google Drive share link or image URL)</label>
+        <div class="images-grid">
+          <input type="text" class="img-input" placeholder="Image 1 URL / Drive link" required />
+          <input type="text" class="img-input" placeholder="Image 2 URL / Drive link" />
+          <input type="text" class="img-input" placeholder="Image 3 URL / Drive link" />
+          <input type="text" class="img-input" placeholder="Image 4 URL / Drive link" />
+          <input type="text" class="img-input" placeholder="Image 5 URL / Drive link" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="description" id="lblDesc">Description</label>
+          <textarea id="description" placeholder="Short product overview..."></textarea>
+        </div>
+        <div class="field">
+          <label for="bullets" id="lblBullets">Bullet Points (one per line)</label>
+          <textarea id="bullets" placeholder="Purity / movement spec&#10;Weight / dimensions&#10;Warranty / packaging"></textarea>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-gold" type="submit" id="saveBtn">Save Product</button>
+        <button class="btn" type="button" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+      </div>
+    </form>
+
+    <div class="list-grid" id="productList"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "kv_listings";
+    const API_ENDPOINT = ""; // Optional: e.g. "/.netlify/functions/listings" for shared multi-user saves
+
+    let lang = "en";
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    const UI = {
+      en: {
+        btn: "العربية",
+        title: "Product Listing Studio",
+        cat: "Category",
+        brand: "Brand",
+        metal: "Metal / Material",
+        price: "Price (AED)",
+        prodTitle: "Product Title",
+        imgs: "Images (up to 5 — Google Drive share link or image URL)",
+        desc: "Description",
+        bullets: "Bullet Points (one per line)",
+        save: "Save Product",
+        update: "Update Product",
+        edit: "Edit",
+        del: "Delete"
+      },
+      ar: {
+        btn: "English",
+        title: "استوديو إضافة المنتجات",
+        cat: "التصنيف",
+        brand: "الماركة",
+        metal: "المعدن / الخامة",
+        price: "السعر (درهم)",
+        prodTitle: "عنوان المنتج",
+        imgs: "الصور (حتى 5 صور — رابط Google Drive أو رابط مباشر)",
+        desc: "الوصف",
+        bullets: "النقاط الرئيسية (سطر لكل نقطة)",
+        save: "حفظ المنتج",
+        update: "تحديث المنتج",
+        edit: "تعديل",
+        del: "حذف"
+      }
+    };
+
+    function driveDirectUrl(url) {
+      const clean = (url || "").trim();
+      if (!clean) return "";
+      const match = clean.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      return match ? `https://lh3.googleusercontent.com/d/${match[1]}` : clean;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function applyLang() {
+      const t = UI[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = t.btn;
+      document.getElementById("pageTitle").textContent = t.title;
+      document.getElementById("lblCategory").textContent = t.cat;
+      document.getElementById("lblBrand").textContent = t.brand;
+      document.getElementById("lblMetal").textContent = t.metal;
+      document.getElementById("lblPrice").textContent = t.price;
+      document.getElementById("lblTitle").textContent = t.prodTitle;
+      document.getElementById("lblImages").textContent = t.imgs;
+      document.getElementById("lblDesc").textContent = t.desc;
+      document.getElementById("lblBullets").textContent = t.bullets;
+      document.getElementById("saveBtn").textContent = document.getElementById("editId").value ? t.update : t.save;
+      render();
+    }
+
+    async function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      if (API_ENDPOINT) {
+        try {
+          await fetch(API_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ listings: items })
+          });
+        } catch (_) {}
+      }
+    }
+
+    function render() {
+      const t = UI[lang];
+      const container = document.getElementById("productList");
+      if (!items.length) {
+        container.innerHTML = `<div class="panel" style="grid-column:1/-1;color:var(--muted);">No listings yet. Add a product above.</div>`;
+        return;
+      }
+      container.innerHTML = items.map((p) => {
+        const imgs = (p.images || []).slice(0, 5).map(driveDirectUrl).filter(Boolean);
+        const bullets = (p.bullets || []).map((b) => `<li>${b}</li>`).join("");
+        return `
+          <div class="card">
+            <div class="meta">${p.category} • ${p.brand} • ${p.metal}</div>
+            <strong>${p.title}</strong>
+            <div>${Number(p.price || 0).toFixed(2)} AED</div>
+            ${imgs.length ? `<div class="thumbs">${imgs.map((src) => `<img src="${src}" alt="${p.title}" loading="lazy" />`).join("")}</div>` : ""}
+            ${p.description ? `<p style="font-size:0.84rem;color:var(--muted);">${p.description}</p>` : ""}
+            ${bullets ? `<ul>${bullets}</ul>` : ""}
+            <div class="card-btns">
+              <button class="btn" type="button" onclick="startEdit('${p.id}')">${t.edit}</button>
+              <button class="btn-danger" type="button" onclick="removeItem('${p.id}')">${t.del}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startEdit(id) {
+      const p = items.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById("editId").value = p.id;
+      document.getElementById("category").value = p.category || "Watches";
+      document.getElementById("brand").value = p.brand || "Seiko";
+      document.getElementById("metal").value = p.metal || "Gold";
+      document.getElementById("price").value = p.price ?? 0;
+      document.getElementById("title").value = p.title || "";
+      document.getElementById("description").value = p.description || "";
+      document.getElementById("bullets").value = (p.bullets || []).join("\n");
+      const inputs = [...document.querySelectorAll(".img-input")];
+      inputs.forEach((inp, idx) => { inp.value = (p.images || [])[idx] || ""; });
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+      document.getElementById("saveBtn").textContent = UI[lang].update;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetForm() {
+      document.getElementById("productForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      document.getElementById("saveBtn").textContent = UI[lang].save;
+    }
+
+    async function removeItem(id) {
+      items = items.filter((x) => x.id !== id);
+      await persist();
+      render();
+      showToast("Deleted");
+    }
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const images = [...document.querySelectorAll(".img-input")]
+        .map((inp) => inp.value.trim())
+        .filter(Boolean)
+        .slice(0, 5);
+      const bullets = document.getElementById("bullets").value
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const editId = document.getElementById("editId").value;
+      const record = {
+        id: editId || String(Date.now()),
+        category: document.getElementById("category").value,
+        type: document.getElementById("category").value,
+        brand: document.getElementById("brand").value,
+        metal: document.getElementById("metal").value,
+        price: parseFloat(document.getElementById("price").value) || 0,
+        title: document.getElementById("title").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        bullets,
+        images,
+        driveUrl: images[0] || ""
+      };
+
+      if (editId) {
+        items = items.map((x) => (x.id === editId ? record : x));
+      } else {
+        items.unshift(record);
+      }
+
+      await persist();
+      resetForm();
+      render();
+      showToast("Saved");
+    });
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "ar" : "en";
+      applyLang();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ listings: items }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kvogues-listings.json";
+      a.click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const data = JSON.parse(await file.text());
+      items = Array.isArray(data) ? data : (data.listings || []);
+      await persist();
+      render();
+      showToast("Imported");
+    });
+
+    render();
+  </script>
+</body>
+</html>
