@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KVOGUES | Luxury Watches, Gold, Silver &amp; Diamond Jewellery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070708;
+      --surface: #111114;
+      --surface-2: #18181d;
+      --border: rgba(212, 175, 106, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f7f4ed;
+      --muted: #a6a298;
+      --gold: #d4af6a;
+      --gold-hi: #f0d79e;
+      --gold-lo: #8d6d32;
+      --wa: #25d366;
+      --header-bg: rgba(7, 7, 8, 0.88);
+      --footer-bg: #050506;
+      --strip-bg: linear-gradient(90deg, #120f0a, #241d12, #120f0a);
+      --hero-bg: radial-gradient(ellipse at 50% 0%, rgba(212, 175, 106, 0.22), transparent 60%), linear-gradient(180deg, #0e0d0b 0%, var(--bg) 100%);
+      --admin-bg: #12100d;
+      --radius: 14px;
+      --shadow-lux: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #efeae0;
+      --border: rgba(141, 109, 50, 0.32);
+      --border-subtle: rgba(18, 18, 22, 0.1);
+      --text: #141417;
+      --muted: #5a564f;
+      --gold: #b88b3a;
+      --gold-hi: #8d6722;
+      --gold-lo: #6c4d16;
+      --header-bg: rgba(246, 244, 239, 0.92);
+      --footer-bg: #eae5da;
+      --strip-bg: linear-gradient(90deg, #efe8d8, #fbf7ee, #efe8d8);
+      --hero-bg: radial-gradient(ellipse at 50% 0%, rgba(184, 139, 58, 0.18), transparent 60%), linear-gradient(180deg, #fbf9f4 0%, var(--bg) 100%);
+      --admin-bg: #fbf8f2;
+      --shadow-lux: 0 20px 48px rgba(20, 20, 23, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    input, textarea, select { user-select: text; -webkit-user-select: text; font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Gold Rate Strip */
+    .gold-strip {
+      background: var(--strip-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px 26px;
+      font-size: 0.78rem;
+    }
+
+    .gold-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 106, 0.12);
+      border: 1px solid rgba(212, 175, 106, 0.32);
+      color: var(--gold-hi);
+      font-weight: 600;
+    }
+
+    .gold-chip span.val { color: var(--text); font-weight: 700; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #eceae4;
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .logo-mark { width: 42px; height: 28px; display: flex; align-items: center; gap: 2px; }
+    .logo-bar { width: 14px; height: 28px; background: #141416; border-radius: 2px; }
+    .logo-circles { display: flex; flex-direction: column; gap: 2px; }
+    .logo-circle { width: 13px; height: 13px; border-radius: 50%; background: #7d7d82; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.05; color: #141416; }
+    .logo-text strong { font-family: "Cormorant Garamond", serif; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.22em; }
+    .logo-text small { font-size: 0.48rem; letter-spacing: 0.24em; color: #4a4a50; font-weight: 600; border-top: 1px solid rgba(0, 0, 0, 0.2); padding-top: 2px; margin-top: 2px; }
+
+    nav { display: flex; align-items: center; gap: 18px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    nav a { color: var(--muted); transition: color 0.2s ease; white-space: nowrap; }
+    nav a:hover { color: var(--gold-hi); }
+
+    /* Hover Auto-Dropdown for Shop All */
+    .shop-dd { position: relative; display: inline-flex; align-items: center; }
+    .shop-dd-trigger { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; padding: 6px 2px; }
+    .shop-dd-arrow { font-size: 0.7rem; color: var(--gold); transition: transform 0.22s ease; }
+    .shop-dd:hover .shop-dd-arrow, .shop-dd:focus-within .shop-dd-arrow { transform: rotate(180deg); }
+
+    .shop-dd-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lux);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      z-index: 200;
+    }
+
+    html[dir="rtl"] .shop-dd-menu { left: auto; right: 0; }
+    .shop-dd:hover .shop-dd-menu, .shop-dd:focus-within .shop-dd-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    .dd-col-title { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 700; }
+    .dd-list { display: flex; flex-direction: column; gap: 4px; }
+    .dd-item { background: transparent; border: none; color: var(--text); text-align: start; padding: 6px 10px; border-radius: 7px; font-size: 0.8rem; transition: background 0.18s ease, color 0.18s ease; }
+    html[dir="rtl"] .dd-item { text-align: end; }
+    .dd-item:hover { background: rgba(212, 175, 106, 0.14); color: var(--gold-hi); }
+    .dd-metals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .dd-metal-btn { background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--gold-hi); padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+    .dd-metal-btn:hover { border-color: var(--gold); background: rgba(212, 175, 106, 0.18); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .search-pill input {
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      width: 165px;
+      outline: none;
+    }
+
+    .search-pill input:focus { border-color: var(--gold); }
+
+    .btn-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pill:hover, .btn-pill.active { background: rgba(212, 175, 106, 0.18); border-color: var(--gold); color: var(--gold-hi); }
+    .badge-num { background: var(--gold); color: #070708; padding: 1px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+
+    /* Hero */
+    .hero { position: relative; padding: 96px 24px 72px; text-align: center; background: var(--hero-bg); border-bottom: 1px solid var(--border-subtle); }
+    .hero-eyebrow { display: inline-block; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: rgba(212, 175, 106, 0.08); color: var(--gold-hi); font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 20px; }
+    .hero h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 600; line-height: 1.02; margin-bottom: 18px; }
+    .hero h1 em { font-style: italic; color: var(--gold-hi); }
+    .hero p { max-width: 680px; margin: 0 auto 32px; color: var(--muted); font-size: 1.02rem; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+    .btn-gold { background: linear-gradient(135deg, var(--gold-hi), var(--gold), var(--gold-lo)); color: #070708; border: none; padding: 13px 28px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transition: transform 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 13px 28px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-hi); }
+
+    /* Sections */
+    section { max-width: 1400px; margin: 0 auto; padding: 68px 24px; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+    .sec-head .kicker { display: block; color: var(--gold); font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 6px; }
+    .sec-head h2 { font-family: "Cormorant Garamond", serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; }
+
+    /* Moving Video & Showcase Marquee */
+    .showcase-band { background: var(--surface); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); overflow: hidden; padding: 44px 0; }
+    .marquee-row { display: flex; gap: 20px; width: max-content; animation: slideLux 44s linear infinite; padding: 0 20px; }
+    .marquee-row:hover { animation-play-state: paused; }
+    @keyframes slideLux { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .reel-card { width: 320px; flex-shrink: 0; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-2); overflow: hidden; position: relative; transition: transform 0.35s ease, border-color 0.35s ease; }
+    .reel-card:hover { transform: translateY(-6px); border-color: var(--gold-hi); }
+    .reel-media { height: 190px; background: #0b0b0d; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .reel-media video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .reel-copy { padding: 18px 20px 22px; }
+    .reel-tag { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .reel-copy h3 { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; margin-bottom: 4px; }
+    .reel-copy p { font-size: 0.82rem; color: var(--muted); }
+
+    /* Brand Banners Grid */
+    .brand-banners { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .brand-banner { position: relative; border-radius: var(--radius); padding: 22px; background: var(--surface); border: 1px solid var(--border-subtle); overflow: hidden; transition: all 0.28s ease; }
+    .brand-banner:hover { border-color: var(--border); transform: translateY(-3px); }
+    .brand-banner .tier { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .brand-banner h3 { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; margin: 4px 0 6px; }
+    .brand-banner span { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 14px; }
+    .brand-banner button { background: transparent; border: 1px solid var(--border); color: var(--gold-hi); padding: 6px 14px; border-radius: 6px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; }
+    .banner-video-wrap { height: 118px; border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: #0c0c0f; border: 1px solid var(--border-subtle); }
+    .banner-video-wrap video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+    /* Gold Rate Calculator Box */
+    .rate-panel { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .karat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .karat-card { background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 18px; }
+    .karat-card small { color: var(--gold); letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.72rem; }
+    .karat-card strong { display: block; font-size: 1.5rem; margin-top: 4px; }
+    .calc-box { background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .calc-box label { font-size: 0.78rem; color: var(--muted); }
+    .calc-box input, .calc-box select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; outline: none; }
+
+    /* Catalog Grid */
+    .active-scope-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(212, 175, 106, 0.12); border: 1px solid var(--border); color: var(--gold-hi); font-size: 0.78rem; font-weight: 600; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .prod-card { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .prod-card:hover { transform: translateY(-4px); border-color: var(--border); }
+    .prod-img { height: 210px; background: radial-gradient(circle at center, rgba(212, 175, 106, 0.14), var(--surface-2) 75%); display: flex; align-items: center; justify-content: center; padding: 16px; position: relative; }
+    .prod-img img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+    .prod-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .prod-meta { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+    .prod-title { font-size: 0.96rem; font-weight: 600; margin-bottom: 8px; }
+    .prod-price { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+    .prod-actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .prod-actions .btn-bag { flex: 1; padding: 9px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; border: none; background: var(--gold); color: #070708; }
+    .prod-actions .btn-inq { padding: 9px 12px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; border: 1px solid rgba(37, 211, 102, 0.55); background: rgba(37, 211, 102, 0.12); color: var(--wa); }
+
+    /* Hidden Admin Studio (Ctrl+Shift+A or window.openKvAdmin()) */
+    .admin-studio { display: none; background: var(--admin-bg); border: 1px solid var(--gold); border-radius: var(--radius); padding: 28px; margin-bottom: 36px; box-shadow: var(--shadow-lux); }
+    .admin-studio.open { display: block; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0; }
+    .admin-grid input, .admin-grid select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; outline: none; }
+
+    /* Side Direct Inquiry WhatsApp Dock (Logo Only) */
+    .wa-side-dock { position: fixed; top: 50%; right: 16px; transform: translateY(-50%); z-index: 160; transition: right 0.25s ease, left 0.25s ease; }
+    html[dir="rtl"] .wa-side-dock { right: auto; left: 16px; }
+    .wa-side-btn { width: 54px; height: 54px; border-radius: 50%; background: var(--wa); color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(37, 211, 102, 0.42); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .wa-side-btn:hover { transform: scale(1.06); box-shadow: 0 14px 34px rgba(37, 211, 102, 0.55); }
+    .wa-side-btn svg { width: 28px; height: 28px; fill: currentColor; }
+
+    /* Cart Drawer */
+    .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; width: 100%; max-width: 420px; height: 100vh; background: var(--surface); border-left: 1px solid var(--border); z-index: 220; transform: translateX(100%); transition: transform 0.3s ease; display: flex; flex-direction: column; padding: 24px; }
+    html[dir="rtl"] .drawer { right: auto; left: 0; border-left: none; border-right: 1px solid var(--border); transform: translateX(-100%); }
+    .drawer.open { transform: translateX(0); }
+    .drawer-list { flex: 1; overflow-y: auto; margin: 14px 0; display: flex; flex-direction: column; gap: 12px; }
+    .drawer-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-box button { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 700; }
+
+    footer { border-top: 1px solid var(--border-subtle); background: var(--footer-bg); padding: 48px 24px 28px; color: var(--muted); font-size: 0.85rem; }
+    .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+
+    .social-icons { display: inline-flex; align-items: center; gap: 10px; }
+    .social-icon-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--gold-hi);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .social-icon-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: rgba(212, 175, 106, 0.16);
+    }
+    .social-icon-link svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--surface-2); border: 1px solid var(--gold); color: var(--gold-hi); padding: 11px 22px; border-radius: 999px; font-size: 0.82rem; z-index: 300; opacity: 0; transition: all 0.28s ease; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1040px) {
+      nav, .search-pill { display: none; }
+      .rate-panel { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dubai Gold Rate Ticker -->
+  <div class="gold-strip">
+    <span id="i18nTickerLabel" style="color:var(--muted); letter-spacing:0.12em; text-transform:uppercase;">Dubai Gold Rate (22 Dec 2026)</span>
+    <div class="gold-chip">22K <span class="val" id="ticker22k">401.25</span> AED/g</div>
+    <div class="gold-chip">21K <span class="val" id="ticker21k">384.75</span> AED/g</div>
+    <div class="gold-chip">18K <span class="val" id="ticker18k">329.75</span> AED/g</div>
+    <div class="gold-chip">14K <span class="val" id="ticker14k">257.25</span> AED/g</div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo-lockup" aria-label="KVOGUES Home">
+        <div class="logo-mark">
+          <div class="logo-bar"></div>
+          <div class="logo-circles">
+            <div class="logo-circle"></div>
+            <div class="logo-circle"></div>
+          </div>
+        </div>
+        <div class="logo-text">
+          <strong>KVOGUES</strong>
+          <small>JEWELRY &amp; FASHION ESSENTIALS</small>
+        </div>
+      </a>
+
+      <nav>
+        <div class="shop-dd">
+          <a href="#shop-all" class="shop-dd-trigger" onclick="resetShopAll()">
+            <span data-i18n="shopAll">Shop All</span>
+            <span class="shop-dd-arrow">▾</span>
+          </a>
+          <div class="shop-dd-menu" role="menu">
+            <div>
+              <div class="dd-col-title" data-i18n="ddWatchBrands">Watch Brands</div>
+              <div class="dd-list" id="ddBrandList"></div>
+            </div>
+            <div>
+              <div class="dd-col-title" data-i18n="ddJewellery">Jewellery</div>
+              <div class="dd-list">
+                <button type="button" class="dd-item" data-filter="Earrings" onclick="selectFilter('Earrings')"></button>
+                <button type="button" class="dd-item" data-filter="Necklace" onclick="selectFilter('Necklace')"></button>
+                <button type="button" class="dd-item" data-filter="Bracelet" onclick="selectFilter('Bracelet')"></button>
+              </div>
+              <div class="dd-col-title" style="margin-top:12px;" data-i18n="ddMetals">Metals</div>
+              <div class="dd-metals">
+                <button type="button" class="dd-metal-btn" data-filter="Gold" onclick="selectFilter('Gold')"></button>
+                <button type="button" class="dd-metal-btn" data-filter="Silver" onclick="selectFilter('Silver')"></button>
+                <button type="button" class="dd-metal-btn" data-filter="Diamond" onclick="selectFilter('Diamond')"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="#jewellery" data-i18n="navJewellery">Jewellery</a>
+        <a href="#gold-rates" data-i18n="navRates">Gold Rates</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-pill">
+          <input type="text" id="searchInput" placeholder="Search watches or gold..." />
+        </div>
+        <button class="btn-pill" id="toggleLangBtn" type="button">العربية</button>
+        <button class="btn-pill" id="toggleThemeBtn" type="button">Light Mode</button>
+        <button class="btn-pill" id="openCartBtn" type="button">
+          <span data-i18n="cartBtn">Cart</span> <span class="badge-num" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" style="max-width:100%;">
+    <span class="hero-eyebrow" data-i18n="heroEyebrow">Deira, Dubai • Watches &amp; Fine Bullion Jewellery</span>
+    <h1 id="heroTitle">Horology, <em>Gold</em>, Silver &amp; Diamond</h1>
+    <p data-i18n="heroDesc">
+      Curated timepieces from every KVOGUES brand alongside 22K, 21K, 18K, and 14K gold, silver, and diamond earrings, necklaces, and bracelets.
+    </p>
+    <div class="cta-row">
+      <a href="#shop-all" class="btn-gold" data-i18n="shopAll">Shop All</a>
+      <a href="#gold-rates" class="btn-outline" data-i18n="ctaCalc">Gold Rate Calculator</a>
+    </div>
+  </section>
+
+  <!-- Moving Video / Product Showcase -->
+  <div class="showcase-band" id="jewellery">
+    <div class="marquee-row" id="showcaseTrack"></div>
+  </div>
+
+  <!-- Watch Brands Banners -->
+  <section id="brands">
+    <div class="sec-head">
+      <div>
+        <span class="kicker" data-i18n="brandsKicker">KVOGUES Watch Houses</span>
+        <h2 data-i18n="brandsTitle">Luxury Brand Banners</h2>
+      </div>
+      <button class="btn-pill" onclick="resetShopAll()" data-i18n="showAllBrands">Show All Brands</button>
+    </div>
+    <div class="brand-banners" id="brandBanners"></div>
+  </section>
+
+  <!-- Gold Rate 22K / 21K / 18K / 14K -->
+  <section id="gold-rates" style="padding-top:10px;">
+    <div class="sec-head">
+      <div>
+        <span class="kicker" data-i18n="ratesKicker">Live Desk</span>
+        <h2 data-i18n="ratesTitle">Dubai Gold Rates (AED / Gram)</h2>
+      </div>
+    </div>
+    <div class="rate-panel">
+      <div class="karat-grid">
+        <div class="karat-card"><small>22K (916)</small><strong id="rate22k">401.25 AED</strong></div>
+        <div class="karat-card"><small>21K (875)</small><strong id="rate21k">384.75 AED</strong></div>
+        <div class="karat-card"><small>18K (750)</small><strong id="rate18k">329.75 AED</strong></div>
+        <div class="karat-card"><small>14K (585)</small><strong id="rate14k">257.25 AED</strong></div>
+      </div>
+      <div class="calc-box">
+        <strong style="color:var(--gold-hi); font-size:0.95rem;" data-i18n="calcTitle">Quick Jewellery Weight Estimate</strong>
+        <label for="calcKarat" data-i18n="calcKaratLabel">Karat</label>
+        <select id="calcKarat" onchange="updateCalc()">
+          <option value="22">22K Gold</option>
+          <option value="21">21K Gold</option>
+          <option value="18">18K Gold</option>
+          <option value="14">14K Gold</option>
+        </select>
+        <label for="calcGrams" data-i18n="calcGramsLabel">Weight (grams)</label>
+        <input type="number" id="calcGrams" value="10" min="0.1" step="0.1" oninput="updateCalc()" />
+        <div style="margin-top:4px; font-size:1.1rem; font-weight:700;" id="calcOutput">4,012.50 AED</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop All Catalog (Hidden Admin Studio unlocked via Ctrl+Shift+A or window.openKvAdmin()) -->
+  <section id="shop-all">
+    <div class="admin-studio" id="adminStudio">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center;">
+        <div>
+          <span style="color:var(--gold); font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase;">Local Studio</span>
+          <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.9rem;">Add &amp; Manage Products</h3>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-pill" onclick="exportListings()">Export JSON</button>
+          <button class="btn-pill" onclick="toggleAdmin(false)">Hide</button>
+        </div>
+      </div>
+
+      <form id="addProductForm" class="admin-grid">
+        <input type="text" id="pTitle" placeholder="Product Name" required />
+        <select id="pType">
+          <option value="Watches">Watches</option>
+          <option value="Earrings">Earrings</option>
+          <option value="Necklace">Necklace</option>
+          <option value="Bracelet">Bracelet</option>
+        </select>
+        <select id="pBrand">
+          <option value="Seiko">Seiko</option>
+          <option value="Casio">Casio</option>
+          <option value="Michael Kors">Michael Kors</option>
+          <option value="Fitron">Fitron</option>
+          <option value="Sveston">Sveston</option>
+          <option value="Joefox">Joefox</option>
+          <option value="Cillex">Cillex</option>
+          <option value="Excel">Excel</option>
+          <option value="Fossil">Fossil</option>
+          <option value="Arrow">Arrow</option>
+          <option value="Lexros">Lexros</option>
+          <option value="KVOGUES Fine">KVOGUES Fine</option>
+        </select>
+        <select id="pMetal">
+          <option value="Gold">Gold</option>
+          <option value="Silver">Silver</option>
+          <option value="Diamond">Diamond</option>
+          <option value="Steel">Steel / Watch</option>
+        </select>
+        <input type="number" id="pPrice" placeholder="Price (AED)" min="1" step="0.01" required />
+        <input type="text" id="pDriveUrl" placeholder="Google Drive Share Link (optional)" />
+        <button type="submit" class="btn-gold">Publish Listing</button>
+      </form>
+
+      <div class="admin-grid" style="margin-top:8px;">
+        <input type="number" step="0.01" id="in22k" value="401.25" placeholder="22K AED/g" />
+        <input type="number" step="0.01" id="in21k" value="384.75" placeholder="21K AED/g" />
+        <input type="number" step="0.01" id="in18k" value="329.75" placeholder="18K AED/g" />
+        <input type="number" step="0.01" id="in14k" value="257.25" placeholder="14K AED/g" />
+        <button type="button" class="btn-outline" onclick="saveGoldRates()">Save Gold Rates</button>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <span class="kicker" data-i18n="catalogKicker">KVOGUES Selection</span>
+        <h2 data-i18n="shopAll">Shop All</h2>
+      </div>
+      <span class="active-scope-pill" id="activeScopeBadge">Shop All</span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Side Direct Inquiry WhatsApp Dock (Logo Only) -->
+  <div class="wa-side-dock" aria-label="Direct Inquiry WhatsApp">
+    <a class="wa-side-btn" id="waSideLink" href="https://wa.me/971552944882" target="_blank" rel="noopener" aria-label="WhatsApp Direct Inquiry +971 55 294 4882">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.66-1.72A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.06 0-4.08-.55-5.84-1.6l-.42-.25-3.95 1.02 1.05-3.85-.27-.44A10.74 10.74 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8S26.8 10.04 26.8 16 21.96 26.8 16 26.8zm5.92-8.08c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.56-.08-.16-.74-1.79-1.02-2.45-.27-.64-.54-.56-.74-.57h-.63c-.22 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.1 1.31 3.32c.16.22 2.26 3.45 5.48 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--gold-hi); letter-spacing:0.16em;">KVOGUES</strong>
+        <p>Deira, Dubai, UAE • Direct Inquiry: +971 55 294 4882 • kvogues.official@gmail.com</p>
+      </div>
+      <div class="social-icons" aria-label="KVOGUES Social Media">
+        <a class="social-icon-link" href="https://www.facebook.com/kvoguesofficial" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.24v2.35H7.4v3.2h2.76V22h3.34z"/>
+          </svg>
+        </a>
+        <a class="social-icon-link" href="https://www.instagram.com/kvogues.store/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.92 1.35a1.18 1.18 0 1 1 0 2.36 1.18 1.18 0 0 1 0-2.36zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/>
+          </svg>
+        </a>
+        <a class="social-icon-link" href="https://www.tiktok.com/@kvoguesbranded?_t=ZS-8wVxhU3rMFG&_r=1" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.48 6.3 6.3 0 0 0 1.86-4.48V8.77a8.26 8.26 0 0 0 4.87 1.57V6.9c-.34 0-.68-.07-1-.21z"/>
+          </svg>
+        </a>
+      </div>
+      <div data-i18n="footerNote">© 2026 KVOGUES. Cash on Delivery &amp; Free UAE Shipping.</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer (Guest / No Account Required) -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem;" data-i18n="cartTitle">Shopping Bag</h3>
+      <button class="btn-pill" id="closeCartBtn" data-i18n="closeBtn">Close</button>
+    </div>
+    <small id="guestNote" style="color:var(--muted); margin-top:6px;">No account needed — all items combine into one direct WhatsApp inquiry.</small>
+    <div class="drawer-list" id="cartList"></div>
+    <div style="border-top:1px solid var(--border-subtle); padding-top:14px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:700;">
+        <span data-i18n="totalLabel">Total (incl. multi-item 20 AED offer)</span>
+        <span id="cartTotal">0.00 AED</span>
+      </div>
+      <button class="btn-gold" style="width:100%;" onclick="orderWhatsApp()" data-i18n="checkoutBtn">Send All Inquiry via WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Deter casual right-click, shortcut keys, and image dragging
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG") e.preventDefault(); });
+    document.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === "a") {
+        e.preventDefault();
+        toggleAdmin();
+        return;
+      }
+      if (k === "f12" || (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(k)) || (e.ctrlKey && ["u", "s"].includes(k))) {
+        e.preventDefault();
+      }
+    });
+
+    const DIRECT_INQUIRY_WA = "971552944882";
+    const SEIKO_LOOP_VIDEO = "https://kvogues.shop/cdn/shop/videos/c/vp/ecbb96885297434a8aeaf4e13d5c9670/ecbb96885297434a8aeaf4e13d5c9670.HD-1080p-4.8Mbps-79737220.mp4?v=0#";
+    const FITRON_LOOP_VIDEO = "https://kvogues.shop/cdn/shop/videos/c/vp/1ce7e9ac600448f3bee3647ef5f4d0b4/1ce7e9ac600448f3bee3647ef5f4d0b4.HD-1080p-7.2Mbps-79736323.mp4?v=0";
+
+    const BRAND_VIDEOS = { Seiko: SEIKO_LOOP_VIDEO, Fitron: FITRON_LOOP_VIDEO };
+
+    const BRANDS = [
+      { name: "Seiko", tier: "Automatic Heritage", tierAr: "تراث أوتوماتيكي", note: "GMT, SKX & Pepsi editions", noteAr: "إصدارات GMT وSKX وبيبسي" },
+      { name: "Casio", tier: "Precision Icons", tierAr: "دقة كلاسيكية", note: "Classic & everyday silhouettes", noteAr: "تصاميم يومية وعملية" },
+      { name: "Michael Kors", tier: "Statement Fashion", tierAr: "أزياء فاخرة", note: "Gold & dress chronographs", noteAr: "كرونوغراف ذهبي ورسمي" },
+      { name: "Fitron", tier: "Skeleton & Leather", tierAr: "هيكل مفتوح وجلد", note: "Promo code KV20AED eligible", noteAr: "يشمل كود الخصم KV20AED" },
+      { name: "Sveston", tier: "Modern Women", tierAr: "عصري نسائي", note: "Refined wristwear", noteAr: "ساعات نسائية راقية" },
+      { name: "Joefox", tier: "Boutique Edit", tierAr: "تشكيلة بوتيك", note: "Contemporary dials", noteAr: "موانئ عصرية" },
+      { name: "Cillex", tier: "Daily Luxe", tierAr: "فخامة يومية", note: "Men & women editions", noteAr: "إصدارات رجالية ونسائية" },
+      { name: "Excel", tier: "Couple & Ladies", tierAr: "أطقم للأزواج والنساء", note: "Paired dress sets", noteAr: "أطقم متناسقة" },
+      { name: "Fossil", tier: "Timeless Leather", tierAr: "جلد كلاسيكي", note: "Signature cases", noteAr: "علب مميزة" },
+      { name: "Arrow", tier: "Quartz Classics", tierAr: "كوارتز كلاسيكي", note: "Small face & square dials", noteAr: "موانئ صغيرة ومربعة" },
+      { name: "Lexros", tier: "Executive Line", tierAr: "الخط التنفيذي", note: "Bold menswear pieces", noteAr: "قطع رجالية جريئة" }
+    ];
+
+    const SHOWCASE_REELS = [
+      { tag: "Seiko Loop • Watches", tagAr: "سيكو • ساعات", title: "Seiko Automatic Motion", titleAr: "حركة سيكو الأوتوماتيكية", desc: "GMT bezels, rotors, and precision movement in studio light.", descAr: "إطارات GMT وحركة دقيقة بإضاءة استوديو.", video: SEIKO_LOOP_VIDEO },
+      { tag: "Fitron Loop • Watches", tagAr: "فيترون • ساعات", title: "Fitron Skeleton Showcase", titleAr: "عرض فيترون المفتوح", desc: "Open-heart mechanics and leather finishes in continuous motion.", descAr: "تفاصيل ميكانيكية وجلدية بحركة مستمرة.", video: FITRON_LOOP_VIDEO },
+      { tag: "Jewellery • Gold", tagAr: "مجوهرات • ذهب", title: "22K & 21K Gold Edit", titleAr: "تشكيلة ذهب 22 و21 قيراط", desc: "Deira-grade yellow gold craftsmanship with transparent gram rates.", descAr: "صياغة ذهب عيار ديرة بأسعار غرام واضحة." },
+      { tag: "Jewellery • Silver", tagAr: "مجوهرات • فضة", title: "Sterling Silver Shine", titleAr: "بريق الفضة الاسترلينية", desc: "Mirror-polished chains, cuffs, and layered essentials.", descAr: "سلاسل وأساور مصقولة بعناية." },
+      { tag: "Jewellery • Diamond", tagAr: "مجوهرات • ألماس", title: "Diamond Earrings & Pendants", titleAr: "أقراط وقلادات ألماس", desc: "Brilliance-cut accents for evening and bridal styling.", descAr: "لمسات ألماس للسهرات والمناسبات." },
+      { tag: "Jewellery • Bracelets", tagAr: "مجوهرات • أساور", title: "Bracelets & Necklaces", titleAr: "أساور وعقود", desc: "Stackable wristwear and collarbone silhouettes.", descAr: "تصاميم متناسقة للمعصم والرقبة." }
+    ];
+
+    const I18N = {
+      en: {
+        langBtn: "العربية",
+        tickerLabel: "Dubai Gold Rate (22 Dec 2026)",
+        shopAll: "Shop All",
+        ddWatchBrands: "Watch Brands",
+        ddJewellery: "Jewellery",
+        ddMetals: "Metals",
+        navJewellery: "Jewellery",
+        navRates: "Gold Rates",
+        searchPlaceholder: "Search watches or gold...",
+        cartBtn: "Cart",
+        heroEyebrow: "Deira, Dubai • Watches & Fine Bullion Jewellery",
+        heroTitle: "Horology, <em>Gold</em>, Silver &amp; Diamond",
+        heroDesc: "Curated timepieces from every KVOGUES brand alongside 22K, 21K, 18K, and 14K gold, silver, and diamond earrings, necklaces, and bracelets.",
+        ctaCalc: "Gold Rate Calculator",
+        brandsKicker: "KVOGUES Watch Houses",
+        brandsTitle: "Luxury Brand Banners",
+        showAllBrands: "Show All Brands",
+        viewBrand: "View Brand",
+        ratesKicker: "Live Desk",
+        ratesTitle: "Dubai Gold Rates (AED / Gram)",
+        calcTitle: "Quick Jewellery Weight Estimate",
+        calcKaratLabel: "Karat",
+        calcGramsLabel: "Weight (grams)",
+        catalogKicker: "KVOGUES Selection",
+        cartTitle: "Shopping Bag",
+        guestNote: "No account needed — all items combine into one direct WhatsApp inquiry.",
+        closeBtn: "Close",
+        totalLabel: "Total (incl. multi-item 20 AED offer)",
+        checkoutBtn: "Send All Inquiry via WhatsApp",
+        directBtn: "Direct Inquiry",
+        footerNote: "© 2026 KVOGUES. Cash on Delivery & Free UAE Shipping.",
+        labels: { All: "Shop All", Watches: "Watches", Earrings: "Earrings", Necklace: "Necklace", Bracelet: "Bracelet", Gold: "Gold", Silver: "Silver", Diamond: "Diamond" },
+        metals: { Gold: "Gold", Silver: "Silver", Diamond: "Diamond", Steel: "Steel / Watch" },
+        types: { Watches: "Watches", Earrings: "Earrings", Necklace: "Necklace", Bracelet: "Bracelet" }
+      },
+      ar: {
+        langBtn: "English",
+        tickerLabel: "أسعار الذهب في دبي (22 ديسمبر 2026)",
+        shopAll: "تسوق الكل",
+        ddWatchBrands: "ماركات الساعات",
+        ddJewellery: "المجوهرات",
+        ddMetals: "المعادن",
+        navJewellery: "المجوهرات",
+        navRates: "أسعار الذهب",
+        searchPlaceholder: "ابحث عن ساعات أو ذهب...",
+        cartBtn: "السلة",
+        heroEyebrow: "ديرة، دبي • ساعات ومجوهرات فاخرة",
+        heroTitle: "ساعات، <em>ذهب</em>، فضة وألماس",
+        heroDesc: "ساعات مختارة من جميع علامات كفوج مع مجوهرات ذهب عيار 22 و21 و18 و14 وفضة وألماس: أقراط، عقود وأساور.",
+        ctaCalc: "حاسبة سعر الذهب",
+        brandsKicker: "علامات كفوج للساعات",
+        brandsTitle: "بنرات العلامات الفاخرة",
+        showAllBrands: "عرض كل الماركات",
+        viewBrand: "عرض الماركة",
+        ratesKicker: "تحديث مباشر",
+        ratesTitle: "أسعار الذهب في دبي (درهم / غرام)",
+        calcTitle: "تقدير سريع لوزن المجوهرات",
+        calcKaratLabel: "العيار",
+        calcGramsLabel: "الوزن (غرام)",
+        catalogKicker: "تشكيلة كفوج",
+        cartTitle: "حقيبة التسوق",
+        guestNote: "بدون حساب — يتم دمج جميع المنتجات في استفسار واتساب واحد.",
+        closeBtn: "إغلاق",
+        totalLabel: "الإجمالي (شامل خصم 20 درهم للقطعة الإضافية)",
+        checkoutBtn: "إرسال كل الاستفسار عبر واتساب",
+        directBtn: "استفسار مباشر",
+        footerNote: "© 2026 KVOGUES. الدفع عند الاستلام وشحن مجاني داخل الإمارات.",
+        labels: { All: "تسوق الكل", Watches: "ساعات", Earrings: "أقراط", Necklace: "عقود", Bracelet: "أساور", Gold: "ذهب", Silver: "فضة", Diamond: "ألماس" },
+        metals: { Gold: "ذهب", Silver: "فضة", Diamond: "ألماس", Steel: "ستانلس / ساعة" },
+        types: { Watches: "ساعات", Earrings: "أقراط", Necklace: "عقود", Bracelet: "أساور" }
+      }
+    };
+
+    let lang = localStorage.getItem("kv_lang") || "en";
+    let theme = localStorage.getItem("kv_theme") || "dark";
+    let rates = JSON.parse(localStorage.getItem("kv_rates")) || { k22: 401.25, k21: 384.75, k18: 329.75, k14: 257.25 };
+    let listings = JSON.parse(localStorage.getItem("kv_listings")) || [];
+    let cart = JSON.parse(localStorage.getItem("kv_guest_cart")) || [];
+    let activeFilter = "All";
+    let activeBrand = "All";
+    let searchText = "";
+
+    window.openKvAdmin = function (force = true) {
+      document.getElementById("adminStudio").classList.toggle("open", force);
+    };
+
+    function toggleAdmin(force) {
+      const el = document.getElementById("adminStudio");
+      if (typeof force === "boolean") el.classList.toggle("open", force);
+      else el.classList.toggle("open");
+    }
+
+    function driveDirectUrl(url) {
+      if (!url) return "";
+      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      return m ? `https://lh3.googleusercontent.com/d/${m[1]}` : url;
+    }
+
+    function buildCombinedCartMessage() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const multiOff = count >= 2 ? (count - 1) * 20 : 0;
+      const total = Math.max(0, subtotal - multiOff);
+      const lines = cart.map((i) => `- ${i.qty}x ${i.title} [${i.brand} / ${i.type} / ${i.metal}] = ${(i.price * i.qty).toFixed(2)} AED`).join("\n");
+      return lang === "ar"
+        ? `مرحباً KVOGUES، استفسار مجمع (بدون حساب):\n${lines}\nالإجمالي التقديري: ${total.toFixed(2)} AED`
+        : `Hello KVOGUES, combined guest inquiry:\n${lines}\nEstimated Total: ${total.toFixed(2)} AED`;
+    }
+
+    function syncWhatsAppDock(customText) {
+      const t = I18N[lang];
+      const scope = activeBrand !== "All" ? activeBrand : (t.labels[activeFilter] || activeFilter);
+      document.getElementById("activeScopeBadge").textContent = scope;
+      const msg = customText || (cart.length
+        ? buildCombinedCartMessage()
+        : (lang === "ar"
+          ? `مرحباً KVOGUES، استفسار مباشر بخصوص: ${scope}`
+          : `Hello KVOGUES, direct inquiry regarding: ${scope}`));
+      document.getElementById("waSideLink").href = `https://wa.me/${DIRECT_INQUIRY_WA}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderDropdownItems() {
+      const t = I18N[lang];
+      document.getElementById("ddBrandList").innerHTML = BRANDS.map((b) =>
+        `<button type="button" class="dd-item" onclick="selectBrand('${b.name}')">${b.name}</button>`
+      ).join("");
+
+      document.querySelectorAll(".dd-item[data-filter], .dd-metal-btn[data-filter]").forEach((btn) => {
+        const f = btn.dataset.filter;
+        btn.textContent = t.labels[f] || f;
+      });
+    }
+
+    function applyThemeAndLang() {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      document.getElementById("toggleThemeBtn").textContent = theme === "dark"
+        ? (lang === "ar" ? "الوضع الفاتح" : "Light Mode")
+        : (lang === "ar" ? "الوضع الداكن" : "Dark Mode");
+
+      const t = I18N[lang];
+      document.getElementById("toggleLangBtn").textContent = t.langBtn;
+      document.getElementById("i18nTickerLabel").textContent = t.tickerLabel;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("heroTitle").innerHTML = t.heroTitle;
+      document.getElementById("guestNote").textContent = t.guestNote;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      renderDropdownItems();
+      renderShowcase();
+      renderBrandBanners();
+      renderListings();
+      renderCart();
+      syncWhatsAppDock();
+    }
+
+    function renderRates() {
+      document.getElementById("ticker22k").textContent = rates.k22.toFixed(2);
+      document.getElementById("ticker21k").textContent = rates.k21.toFixed(2);
+      document.getElementById("ticker18k").textContent = rates.k18.toFixed(2);
+      document.getElementById("ticker14k").textContent = rates.k14.toFixed(2);
+
+      document.getElementById("rate22k").textContent = `${rates.k22.toFixed(2)} AED`;
+      document.getElementById("rate21k").textContent = `${rates.k21.toFixed(2)} AED`;
+      document.getElementById("rate18k").textContent = `${rates.k18.toFixed(2)} AED`;
+      document.getElementById("rate14k").textContent = `${rates.k14.toFixed(2)} AED`;
+
+      document.getElementById("in22k").value = rates.k22;
+      document.getElementById("in21k").value = rates.k21;
+      document.getElementById("in18k").value = rates.k18;
+      document.getElementById("in14k").value = rates.k14;
+      updateCalc();
+    }
+
+    function saveGoldRates() {
+      rates = {
+        k22: parseFloat(document.getElementById("in22k").value) || rates.k22,
+        k21: parseFloat(document.getElementById("in21k").value) || rates.k21,
+        k18: parseFloat(document.getElementById("in18k").value) || rates.k18,
+        k14: parseFloat(document.getElementById("in14k").value) || rates.k14
+      };
+      localStorage.setItem("kv_rates", JSON.stringify(rates));
+      renderRates();
+      toast(lang === "ar" ? "تم تحديث أسعار الذهب." : "Gold rates updated.");
+    }
+
+    function updateCalc() {
+      const k = document.getElementById("calcKarat").value;
+      const g = parseFloat(document.getElementById("calcGrams").value) || 0;
+      const map = { "22": rates.k22, "21": rates.k21, "18": rates.k18, "14": rates.k14 };
+      document.getElementById("calcOutput").textContent = `${(g * map[k]).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} AED`;
+    }
+
+    function renderShowcase() {
+      const all = [...SHOWCASE_REELS, ...SHOWCASE_REELS];
+      document.getElementById("showcaseTrack").innerHTML = all.map((r) => `
+        <div class="reel-card">
+          <div class="reel-media">
+            ${r.video
+              ? `<video src="${r.video}" autoplay loop muted playsinline preload="metadata"></video>`
+              : `<span style="color:var(--gold); letter-spacing:0.18em; font-size:0.75rem; text-transform:uppercase;">${lang === "ar" ? r.tagAr : r.tag}</span>`
+            }
+          </div>
+          <div class="reel-copy">
+            <div class="reel-tag">${lang === "ar" ? r.tagAr : r.tag}</div>
+            <h3>${lang === "ar" ? r.titleAr : r.title}</h3>
+            <p>${lang === "ar" ? r.descAr : r.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderBrandBanners() {
+      const viewLabel = I18N[lang].viewBrand;
+      document.getElementById("brandBanners").innerHTML = BRANDS.map((b) => {
+        const vid = BRAND_VIDEOS[b.name];
+        return `
+          <div class="brand-banner">
+            ${vid ? `<div class="banner-video-wrap"><video src="${vid}" autoplay loop muted playsinline preload="metadata"></video></div>` : ""}
+            <div class="tier">${lang === "ar" ? b.tierAr : b.tier}</div>
+            <h3>${b.name}</h3>
+            <span>${lang === "ar" ? b.noteAr : b.note}</span>
+            <button type="button" onclick="selectBrand('${b.name}')">${viewLabel}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetShopAll() {
+      activeBrand = "All";
+      activeFilter = "All";
+      syncWhatsAppDock();
+      renderListings();
+      document.getElementById("shop-all").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectBrand(brand) {
+      activeBrand = brand;
+      activeFilter = "All";
+      syncWhatsAppDock();
+      renderListings();
+      document.getElementById("shop-all").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectFilter(filter) {
+      activeFilter = filter;
+      activeBrand = "All";
+      syncWhatsAppDock();
+      renderListings();
+      document.getElementById("shop-all").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderListings() {
+      const grid = document.getElementById("productGrid");
+      const t = I18N[lang];
+      const filtered = listings.filter((item) => {
+        const matchFilter = activeFilter === "All" || item.type === activeFilter || item.metal === activeFilter;
+        const matchBrand = activeBrand === "All" || item.brand === activeBrand;
+        const matchSearch = !searchText || `${item.title} ${item.brand} ${item.type} ${item.metal}`.toLowerCase().includes(searchText);
+        return matchFilter && matchBrand && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px; border:1px dashed var(--border); border-radius:var(--radius); color:var(--muted);">
+          ${lang === "ar" ? "لا توجد منتجات في هذا القسم حالياً." : "No listings yet for this selection."}
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const img = driveDirectUrl(item.driveUrl);
+        const typeLabel = t.types[item.type] || item.type;
+        const metalLabel = t.metals[item.metal] || item.metal;
+        return `
+          <div class="prod-card">
+            <div class="prod-img">
+              ${img ? `<img src="${img}" alt="${item.title}" loading="lazy" />` : `<span style="color:var(--gold); letter-spacing:0.18em; font-size:0.75rem; text-transform:uppercase;">${item.brand} • ${metalLabel}</span>`}
+            </div>
+            <div class="prod-body">
+              <div class="prod-meta">${item.brand} • ${typeLabel} • ${metalLabel}</div>
+              <div class="prod-title">${item.title}</div>
+              <div class="prod-price">${Number(item.price).toLocaleString("en-US", { minimumFractionDigits: 2 })} AED</div>
+              <div class="prod-actions">
+                <button type="button" class="btn-bag" onclick="addToCart('${item.id}')">${lang === "ar" ? "أضف للسلة" : "Add to Bag"}</button>
+                <button type="button" class="btn-inq" onclick="inquireProduct('${item.id}')">${t.directBtn}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function inquireProduct(id) {
+      const item = listings.find((x) => x.id === id);
+      if (!item) return;
+      const msg = lang === "ar"
+        ? `مرحباً KVOGUES، استفسار مباشر عن: ${item.title} (${item.brand} - ${item.type} - ${item.metal} - ${item.price} AED)`
+        : `Hello KVOGUES, direct inquiry for: ${item.title} (${item.brand} - ${item.type} - ${item.metal} - ${item.price} AED)`;
+      syncWhatsAppDock(msg);
+      window.open(`https://wa.me/${DIRECT_INQUIRY_WA}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    document.getElementById("addProductForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      listings.unshift({
+        id: String(Date.now()),
+        title: document.getElementById("pTitle").value.trim(),
+        type: document.getElementById("pType").value,
+        brand: document.getElementById("pBrand").value,
+        metal: document.getElementById("pMetal").value,
+        price: parseFloat(document.getElementById("pPrice").value) || 0,
+        driveUrl: document.getElementById("pDriveUrl").value.trim()
+      });
+      localStorage.setItem("kv_listings", JSON.stringify(listings));
+      e.target.reset();
+      renderListings();
+      toast(lang === "ar" ? "تم نشر المنتج." : "Product listing published.");
+    });
+
+    function exportListings() {
+      const blob = new Blob([JSON.stringify({ rates, listings }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kvogues-listings.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function saveCart() {
+      localStorage.setItem("kv_guest_cart", JSON.stringify(cart));
+    }
+
+    function addToCart(id) {
+      const item = listings.find((x) => x.id === id);
+      if (!item) return;
+      const found = cart.find((c) => c.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      saveCart();
+      renderCart();
+      syncWhatsAppDock();
+      toast(lang === "ar" ? "تمت الإضافة إلى السلة." : "Added to bag.");
+    }
+
+    function updateCartQty(id, delta) {
+      const found = cart.find((c) => c.id === id);
+      if (!found) return;
+      found.qty += delta;
+      if (found.qty <= 0) cart = cart.filter((c) => c.id !== id);
+      saveCart();
+      renderCart();
+      syncWhatsAppDock();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const multiOff = count >= 2 ? (count - 1) * 20 : 0;
+      const total = Math.max(0, subtotal - multiOff);
+      document.getElementById("cartTotal").textContent = `${total.toFixed(2)} AED`;
+      document.getElementById("cartList").innerHTML = cart.length
+        ? cart.map((i) => `
+          <div class="drawer-row">
+            <div>
+              <strong>${i.title}</strong><br>
+              <small style="color:var(--muted);">${i.brand} • ${(i.price * i.qty).toFixed(2)} AED</small>
+            </div>
+            <div class="qty-box">
+              <button type="button" onclick="updateCartQty('${i.id}', -1)">−</button>
+              <span>${i.qty}</span>
+              <button type="button" onclick="updateCartQty('${i.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join("")
+        : `<p style="color:var(--muted);">${lang === "ar" ? "السلة فارغة." : "Your bag is empty."}</p>`;
+    }
+
+    function orderWhatsApp() {
+      if (!cart.length) return toast(lang === "ar" ? "السلة فارغة." : "Bag is empty.");
+      const msg = buildCombinedCartMessage();
+      syncWhatsAppDock(msg);
+      window.open(`https://wa.me/${DIRECT_INQUIRY_WA}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    document.getElementById("toggleLangBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "ar" : "en";
+      localStorage.setItem("kv_lang", lang);
+      applyThemeAndLang();
+    });
+
+    document.getElementById("toggleThemeBtn").addEventListener("click", () => {
+      theme = theme === "dark" ? "light" : "dark";
+      localStorage.setItem("kv_theme", theme);
+      applyThemeAndLang();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchText = e.target.value.trim().toLowerCase();
+      renderListings();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      document.getElementById("cartDrawer").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    });
+
+    function closeDrawer() {
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    document.getElementById("closeCartBtn").addEventListener("click", closeDrawer);
+    document.getElementById("overlay").addEventListener("click", closeDrawer);
+
+    renderRates();
+    applyThemeAndLang();
+  </script>
+</body>
+</html>
